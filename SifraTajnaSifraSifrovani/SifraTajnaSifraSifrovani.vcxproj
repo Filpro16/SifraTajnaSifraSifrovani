@@ -123,11 +123,17 @@
     </Link>
   </ItemDefinitionGroup>
   <ItemGroup>
+    <ClCompile Include="AES.cpp" />
     <ClCompile Include="clsCrypto.cpp" />
+    <ClCompile Include="includes.cpp" />
     <ClCompile Include="SifraTajnaSifraSifrovani.cpp" />
   </ItemGroup>
   <ItemGroup>
+    <ClInclude Include="AES.h" />
+    <ClInclude Include="AES_Const.h" />
     <ClInclude Include="clsCrypto.h" />
+    <ClInclude Include="cryptomath.h" />
+    <ClInclude Include="includes.h" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

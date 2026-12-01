@@ -5,28 +5,9 @@
 
 int main()
 {
-	FILE* p_mFileSource;
-	FILE* p_mFileDest;
-	char lchBuffer;
-	int lintCount;
+	clsCrypto crypto;
 
-	fopen_s(&p_mFileSource, "c:\\temp\\test01.txt", "r");
-	fopen_s(&p_mFileDest, "c:\\temp\\test01_dest.txt", "w");
-
-	do {
-		lintCount = fread_s(&lchBuffer, sizeof(char), 1, 1, p_mFileSource);
-
-		if (lintCount > 0)
-		{
-			printf("%c", lchBuffer);
-
-			fwrite(&lchBuffer, sizeof(char), 1, p_mFileDest);
-		}
-
-	} while (lintCount > 0);
-
-	fflush(p_mFileDest);
-
-	fclose(p_mFileSource);
-	fclose(p_mFileDest);
+	crypto.SetPass("1234567890abcdef");		//presne 16 znaku
+	crypto.Encrypt("c\\temp\\test01.txt", "c:\\temp\\test01_enc.bin");
+	crypto.Encrypt("c\\temp\\test01.bin", "c:\\temp\\test01_enc.txt");
 }

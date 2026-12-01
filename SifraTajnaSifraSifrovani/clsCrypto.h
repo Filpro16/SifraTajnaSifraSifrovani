@@ -1,4 +1,7 @@
 #pragma once
+#include <stdio.h>
+#include <string>
+#include "AES.h"
 class clsCrypto
 {
 public:
@@ -10,14 +13,15 @@ public:
 private:
 	char EncryptXOR(char chSource);		//enkrypce pomoci XORU
 	char DecryptXOR(char chSource);		//dekrypce podle XORU
+	std::string EncryptAES(const std::string& strBlock);		//sifruj 16 bajtu
+	std::string DecryptAES(const std::string& strBlock);		//desifruj 16 bajtu
+	
+	int lintCount;
 
 	FILE* p_mFileSource;
 	FILE* p_mFileDest;
+	AES* p_mAES;
 
-	char lchBuffer;
-	const char* p_chPass; //heslo
-	int lintCount;
-	int lintPassPoss; //pozice v hesle
 
 
 
