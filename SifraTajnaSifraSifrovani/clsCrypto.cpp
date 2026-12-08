@@ -55,9 +55,11 @@ bool clsCrypto::Encrypt(const char* chSource, const char* chDest)
 		{
 			//poslední blok, doplnit na 16 bajtu hodnotou "kolik chybi"
 			memset(chBlock + lintCount, 16 - lintCount, 16 - lintCount);
+			lbolLast = true;
 		}
 		
 		std::string strOut = EncryptAES(std::string((char*)chBlock, 16));
+		fwrite(strOut.data(), 1, 16,p_mFileDest);
 	} while (!lbolLast);
 
 	fflush(p_mFileDest);
@@ -82,6 +84,7 @@ bool clsCrypto::Decrypt(const char* chSource, const char* chDest)
 	{
 		std::string strPlain = DecryptAES(std::string((char*)chBlock, 16));
 		if (lbolHave) fwrite(strPrev.data(), 1, 16, p_mFileDest);
+		strPrev = strPlain;
 		lbolHave = true;
 	}
 
@@ -91,7 +94,8 @@ bool clsCrypto::Decrypt(const char* chSource, const char* chDest)
 		int pad = (unsigned char)strPrev[15];
 		if (pad >= 1 && pad <= 16)
 		{
-			fwrite(strPrev.data(),16, 1 - pad, p_mFileDest);		//bez doplnku
+			fwrite(strPrev.data(),1, 16 - pad, p_mFileDest);		//bez doplnku
+			lbol0k = true;
 		}
 	}
 
@@ -112,6 +116,11 @@ char clsCrypto::DecryptXOR(char chSource)
 }
 
 std::string clsCrypto::EncryptAES(const std::string& strBlock)
+{
+	return p_mAES->encrypt(strBlock);
+}
+
+std::string clsCrypto::DecryptAES(const std::string& strBlock)
 {
 	return p_mAES->decrypt(strBlock);
 }

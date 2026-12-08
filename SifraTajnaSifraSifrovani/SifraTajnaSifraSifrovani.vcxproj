@@ -127,6 +127,7 @@
     <ClCompile Include="clsCrypto.cpp" />
     <ClCompile Include="includes.cpp" />
     <ClCompile Include="SifraTajnaSifraSifrovani.cpp" />
+    <ClCompile Include="SymAlg.cpp" />
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="AES.h" />
